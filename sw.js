@@ -1,4 +1,4 @@
-const CACHE='oshikatsu-v8-order2';
+const CACHE='oshikatsu-v6.2-month-form-1';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(FILES.map(x=>new Request(x,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('oshikatsu-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
